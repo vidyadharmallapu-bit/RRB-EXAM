@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RRB NTPC UG CBT-1 Personal Exam Preparation Platform</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN for interactive analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    @media (max-width: 1024px) {
+      #sidebar.mobile-closed { transform: translateX(-100%); }
+      #sidebar.mobile-open { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 min-h-screen antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden items-center gap-2 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-sm font-medium max-w-sm transition-all"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. LOGIN / TWO-STUDENT PROFILE SELECTION SCREEN                       -->
+  <!-- ===================================================================== -->
+  <div id="login-screen" class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-8 relative overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-80 h-80 bg-violet-200/60 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-cyan-200/60 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-4xl w-full">
+      <div class="text-center mb-10">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold mb-4">
+          <span>✦</span> RRB NTPC UNDERGRADUATE CBT-1 PLATFORM
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-3">
+          Personal Exam Preparation Hub
+        </h1>
+        <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">
+          Choose your independent student profile to access your personalised study planner, all 54 syllabus lessons, randomized practice, timed CBT mocks, mistake notebook, and analytics.
+        </p>
+      </div>
+
+      <div id="login-cards" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+      <div class="mt-8 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-amber-900 max-w-3xl mx-auto">
+        <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/></svg>
+        <div>
+          <strong>Offline-First Local Storage Notice:</strong> Each student’s data is stored strictly under a separate <code>localStorage</code> key in this browser (<code>rrb_ntpc_vidyadhar_v1</code> and <code>rrb_ntpc_sravya_v1</code>). Records never mix. Use Settings → Export JSON to back up your data.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN WORKSPACE SHELL                                               -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex">
+    <!-- Mobile Backdrop -->
+    <div id="mobile-backdrop" onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside id="sidebar" class="mobile-closed fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-white border-r border-slate-200 flex flex-col transition-all duration-200 shrink-0">
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <div id="sb-avatar" class="w-10 h-10 rounded-xl text-white flex items-center justify-center font-extrabold shrink-0 shadow-sm">V</div>
+          <div class="sb-text truncate">
+            <div class="font-extrabold text-sm text-slate-900 leading-tight">RRB NTPC Prep</div>
+            <div id="sb-name" class="text-[11px] font-semibold text-slate-500">VIDYADHAR</div>
+          </div>
+        </div>
+        <button onclick="toggleSidebarCollapse()" class="hidden lg:flex p-1.5 rounded-lg hover:bg-slate-100 text-slate-500" title="Collapse Sidebar">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto custom-scroll p-3 space-y-1"></nav>
+
+      <div class="p-3 border-t border-slate-100">
+        <button onclick="logoutToProfiles()" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <span class="sb-text">Switch Profile</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleMobileMenu(true)" class="lg:hidden p-2 rounded-xl hover:bg-slate-100 text-slate-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <h1 id="topbar-title" class="font-extrabold text-base sm:text-lg text-slate-900 truncate">Overview</h1>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div id="topbar-countdown" class="inline-flex items-center gap-1.5 rounded-full bg-slate-900 text-white px-3 py-1 text-xs font-semibold shadow-sm"></div>
+          <span id="topbar-date" class="hidden md:inline-block text-xs font-medium text-slate-500"></span>
+          <button onclick="quickSwitchStudent()" id="topbar-switch-btn" class="px-3 py-1.5 rounded-full border text-xs font-bold transition hover:opacity-80"></button>
+        </div>
+      </header>
+
+      <!-- Main Dynamic View -->
+      <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6"></main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. FULLSCREEN CBT EXAM OVERLAY                                        -->
+  <!-- ===================================================================== -->
+  <div id="exam-overlay" class="fixed inset-0 z-50 hidden bg-slate-50 flex-col"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. DETAILED LESSON MODAL / DRAWER                                     -->
+  <!-- ===================================================================== -->
+  <div id="lesson-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm justify-end"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. APPLICATION JAVASCRIPT                                             -->
+  <!-- ===================================================================== -->
+  <script>
+    /* -------------------- 1. CONSTANTS & PROFILES -------------------- */
+    const STUDENTS = {
+      vidyadhar: {
+        id: 'vidyadhar',
+        name: 'VIDYADHAR',
+        initials: 'V',
+        examDate: '2027-01-05T09:00:00+05:30',
+        examLabel: '5 January 2027',
+        storageKey: 'rrb_ntpc_vidyadhar_v1',
+        accentGrad: 'from-violet-600 to-indigo-600',
+        avatarGrad: 'from-violet-500 via-purple-500 to-indigo-600',
+        badgeCls: 'bg-violet-100 text-violet-700 border-violet-200',
+        tagline: 'Focused & Analytical Track',
+      },
+      sravya: {
+        id: 'sravya',
+        name: 'SRAVYA',
+        initials: 'S',
+        examDate: '2027-01-07T09:00:00+05:30',
+        examLabel: '7 January 2027',
+        storageKey: 'rrb_ntpc_sravya_v1',
+        accentGrad: 'from-cyan-600 to-blue-600',
+        avatarGrad: 'from-cyan-500 via-sky-500 to-blue-600',
+        badgeCls: 'bg-cyan-100 text-cyan-700 border-cyan-200',
+        tagline: 'Consistent & High-Accuracy Track',
+      },
+    };
+
+    const SUBJECTS = [
+      { id: 'math', name: 'Mathematics', shortName: 'Math', color: '#7C3AED', lightBg: 'bg-violet-50', textCls: 'text-violet-700', grad: 'from-violet-600 to-purple-500', examCount: 30 },
+      { id: 'reasoning', name: 'General Intelligence & Reasoning', shortName: 'Reasoning', color: '#0284C7', lightBg: 'bg-sky-50', textCls: 'text-sky-700', grad: 'from-sky-500 to-blue-600', examCount: 30 },
+      { id: 'ga', name: 'General Awareness', shortName: 'GA', color: '#EA580C', lightBg: 'bg-orange-50', textCls: 'text-orange-700', grad: 'from-orange-500 to-pink-500', examCount: 40 },
+    ];
+
+    const NAV_ITEMS = [
+      { id: 'overview', label: 'Overview', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6' },
+      { id: 'planner', label: 'Daily Study Planner', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4' },
+      { id: 'syllabus', label: 'Complete Syllabus', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
+      { id: 'practice', label: 'Topic Practice', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' },
+      { id: 'sectional', label: 'Sectional Tests', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' },
+      { id: 'mock', label: 'Full Mock Exams', icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' },
+      { id: 'pyq', label: 'Previous Year Papers', icon: 'M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z' },
+      { id: 'mistakes', label: 'Mistake Notebook', icon: 'M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z' },
+      { id: 'analytics', label: 'Performance Analytics', icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z' },
+      { id: 'revision', label: 'Revision Centre', icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15' },
+      { id: 'calendar', label: 'Calendar', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
+      { id: 'settings', label: 'Settings', icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z' },
+    ];
+
+    /* -------------------- 2. ALL 54 SYLLABUS TOPICS -------------------- */
+    const SYLLABUS_TOPICS = [
+      // Math (17)
+      { id: 'm1', subject: 'math', name: 'Number System', weight: 'High' },
+      { id: 'm2', subject: 'math', name: 'Decimals', weight: 'Medium' },
+      { id: 'm3', subject: 'math', name: 'Fractions', weight: 'Medium' },
+      { id: 'm4', subject: 'math', name: 'LCM and HCF', weight: 'High' },
+      { id: 'm5', subject: 'math', name: 'Ratio and Proportion', weight: 'High' },
+      { id: 'm6', subject: 'math', name: 'Percentage', weight: 'Very High' },
+      { id: 'm7', subject: 'math', name: 'Mensuration', weight: 'High' },
+      { id: 'm8', subject: 'math', name: 'Time and Work', weight: 'Very High' },
+      { id: 'm9', subject: 'math', name: 'Time, Speed and Distance', weight: 'Very High' },
+      { id: 'm10', subject: 'math', name: 'Simple Interest', weight: 'High' },
+      { id: 'm11', subject: 'math', name: 'Compound Interest', weight: 'High' },
+      { id: 'm12', subject: 'math', name: 'Profit and Loss', weight: 'Very High' },
+      { id: 'm13', subject: 'math', name: 'Discount', weight: 'Medium' },
+      { id: 'm14', subject: 'math', name: 'Elementary Algebra', weight: 'High' },
+      { id: 'm15', subject: 'math', name: 'Geometry', weight: 'High' },
+      { id: 'm16', subject: 'math', name: 'Trigonometry', weight: 'High' },
+      { id: 'm17', subject: 'math', name: 'Elementary Statistics', weight: 'Medium' },
+      // Reasoning (17)
+      { id: 'r1', subject: 'reasoning', name: 'Analogies', weight: 'Very High' },
+      { id: 'r2', subject: 'reasoning', name: 'Number Series', weight: 'Very High' },
+      { id: 'r3', subject: 'reasoning', name: 'Alphabetical Series', weight: 'High' },
+      { id: 'r4', subject: 'reasoning', name: 'Coding and Decoding', weight: 'Very High' },
+      { id: 'r5', subject: 'reasoning', name: 'Mathematical Operations', weight: 'High' },
+      { id: 'r6', subject: 'reasoning', name: 'Relationships', weight: 'High' },
+      { id: 'r7', subject: 'reasoning', name: 'Syllogism', weight: 'High' },
+      { id: 'r8', subject: 'reasoning', name: 'Jumbling', weight: 'Medium' },
+      { id: 'r9', subject: 'reasoning', name: 'Venn Diagrams', weight: 'High' },
+      { id: 'r10', subject: 'reasoning', name: 'Puzzle Solving', weight: 'High' },
+      { id: 'r11', subject: 'reasoning', name: 'Data Sufficiency', weight: 'Medium' },
+      { id: 'r12', subject: 'reasoning', name: 'Statement and Conclusion', weight: 'High' },
+      { id: 'r13', subject: 'reasoning', name: 'Statement and Assumption', weight: 'Medium' },
+      { id: 'r14', subject: 'reasoning', name: 'Analytical Reasoning', weight: 'High' },
+      { id: 'r15', subject: 'reasoning', name: 'Classification', weight: 'Medium' },
+      { id: 'r16', subject: 'reasoning', name: 'Maps', weight: 'Low' },
+      { id: 'r17', subject: 'reasoning', name: 'Graph Interpretation', weight: 'High' },
+      // General Awareness (20)
+      { id: 'g1', subject: 'ga', name: 'Indian History', weight: 'Very High' },
+      { id: 'g2', subject: 'ga', name: 'Indian Freedom Movement', weight: 'Very High' },
+      { id: 'g3', subject: 'ga', name: 'Indian Geography', weight: 'High' },
+      { id: 'g4', subject: 'ga', name: 'World Geography', weight: 'Medium' },
+      { id: 'g5', subject: 'ga', name: 'Indian Polity', weight: 'Very High' },
+      { id: 'g6', subject: 'ga', name: 'Indian Constitution', weight: 'Very High' },
+      { id: 'g7', subject: 'ga', name: 'Economics', weight: 'Medium' },
+      { id: 'g8', subject: 'ga', name: 'General Science', weight: 'Very High' },
+      { id: 'g9', subject: 'ga', name: 'Physics', weight: 'High' },
+      { id: 'g10', subject: 'ga', name: 'Chemistry', weight: 'High' },
+      { id: 'g11', subject: 'ga', name: 'Biology', weight: 'High' },
+      { id: 'g12', subject: 'ga', name: 'Computer Awareness', weight: 'High' },
+      { id: 'g13', subject: 'ga', name: 'Environment', weight: 'Medium' },
+      { id: 'g14', subject: 'ga', name: 'Sports', weight: 'High' },
+      { id: 'g15', subject: 'ga', name: 'Awards and Honours', weight: 'High' },
+      { id: 'g16', subject: 'ga', name: 'Important Personalities', weight: 'Medium' },
+      { id: 'g17', subject: 'ga', name: 'Government Schemes', weight: 'High' },
+      { id: 'g18', subject: 'ga', name: 'Important Organisations', weight: 'High' },
+      { id: 'g19', subject: 'ga', name: 'Current Affairs', weight: 'Very High' },
+      { id: 'g20', subject: 'ga', name: 'Art and Culture', weight: 'High' },
+    ];
+
+    /* -------------------- 3. STRUCTURED QUESTION BANK -------------------- */
+    const QUESTION_BANK = [
+      // Math
+      { id: 'MQ01', subject: 'math', topic: 'Time and Work', difficulty: 'Easy', q: 'A completes a job in 10 days and B in 15 days. In how many days will they complete it together?', options: ['5 days', '6 days', '8 days', '12 days'], correct: 1, exp: '1-day work = 1/10 + 1/15 = (3+2)/30 = 5/30 = 1/6. Reciprocal gives 6 days.' },
+      { id: 'MQ02', subject: 'math', topic: 'Time and Work', difficulty: 'Medium', q: 'A and B together do a job in 12 days. B alone takes 30 days. How long will A alone take?', options: ['18 days', '20 days', '22 days', '24 days'], correct: 1, exp: 'A’s 1-day work = 1/12 - 1/30 = 3/60 = 1/20. So A takes 20 days.' },
+      { id: 'MQ03', subject: 'math', topic: 'Time and Work', difficulty: 'Hard', q: 'A is twice as efficient as B. Together they finish a job in 14 days. How many days does A alone take?', options: ['18 days', '21 days', '28 days', '42 days'], correct: 1, exp: 'Total work = (2+1)×14 = 42 units. A alone takes 42/2 = 21 days.' },
+      { id: 'MQ04', subject: 'math', topic: 'Percentage', difficulty: 'Easy', q: 'What is 25% of 480?', options: ['100', '110', '120', '140'], correct: 2, exp: '25% = 1/4. 480 / 4 = 120.' },
+      { id: 'MQ05', subject: 'math', topic: 'Percentage', difficulty: 'Medium', q: 'A price rises by 20% and then drops by 20%. Find the net change.', options: ['0%', '4% increase', '4% decrease', '2% decrease'], correct: 2, exp: 'Net = -(20²/100)% = -4% (decrease).' },
+      { id: 'MQ06', subject: 'math', topic: 'Percentage', difficulty: 'Hard', q: 'If A is 25% more than B, by what percent is B less than A?', options: ['15%', '20%', '22.5%', '25%'], correct: 1, exp: 'Let B=100, A=125. Less% = (25/125)×100 = 20%.' },
+      { id: 'MQ07', subject: 'math', topic: 'Profit and Loss', difficulty: 'Easy', q: 'An item bought for ₹500 is sold for ₹600. Find Profit%.', options: ['15%', '16.67%', '20%', '25%'], correct: 2, exp: 'Profit = 100. Profit% = (100/500)×100 = 20%.' },
+      { id: 'MQ08', subject: 'math', topic: 'Profit and Loss', difficulty: 'Medium', q: 'Selling a radio for ₹720 gives a 20% profit. What is its cost price?', options: ['₹560', '₹580', '₹600', '₹620'], correct: 2, exp: 'CP = 720 × 100/120 = ₹600.' },
+      { id: 'MQ09', subject: 'math', topic: 'Profit and Loss', difficulty: 'Hard', q: 'If CP of 15 pens equals SP of 12 pens, find the gain percent.', options: ['20%', '25%', '30%', '33.33%'], correct: 1, exp: 'SP/CP = 15/12 = 5/4 ⇒ Profit = 1/4 = 25%.' },
+      { id: 'MQ10', subject: 'math', topic: 'Ratio and Proportion', difficulty: 'Easy', q: 'Divide ₹600 in the ratio 2:3.', options: ['₹200, ₹400', '₹240, ₹360', '₹250, ₹350', '₹220, ₹380'], correct: 1, exp: '5 parts = 600 ⇒ 1 part = 120 ⇒ ₹240 and ₹360.' },
+      { id: 'MQ11', subject: 'math', topic: 'LCM and HCF', difficulty: 'Easy', q: 'What is the LCM of 12, 18, and 24?', options: ['48', '60', '72', '96'], correct: 2, exp: 'LCM = 2³ × 3² = 72.' },
+      { id: 'MQ12', subject: 'math', topic: 'LCM and HCF', difficulty: 'Medium', q: 'Product of two numbers is 432 and HCF is 6. Find LCM.', options: ['54', '64', '72', '84'], correct: 2, exp: 'LCM = 432 / 6 = 72.' },
+      { id: 'MQ13', subject: 'math', topic: 'Time, Speed and Distance', difficulty: 'Easy', q: 'Convert 72 km/h into m/s.', options: ['18 m/s', '20 m/s', '22 m/s', '24 m/s'], correct: 1, exp: '72 × (5/18) = 20 m/s.' },
+      { id: 'MQ14', subject: 'math', topic: 'Simple Interest', difficulty: 'Easy', q: 'Find SI on ₹2000 at 5% p.a. for 3 years.', options: ['₹250', '₹300', '₹350', '₹400'], correct: 1, exp: 'SI = (2000 × 5 × 3)/100 = ₹300.' },
+      { id: 'MQ15', subject: 'math', topic: 'Compound Interest', difficulty: 'Medium', q: 'Find CI on ₹1000 at 10% p.a. compounded annually for 2 years.', options: ['₹200', '₹205', '₹210', '₹220'], correct: 2, exp: 'Amount = 1000 × 1.1² = 1210 ⇒ CI = ₹210.' },
+      { id: 'MQ16', subject: 'math', topic: 'Number System', difficulty: 'Easy', q: 'What is the smallest prime number?', options: ['0', '1', '2', '3'], correct: 2, exp: '2 is the smallest and only even prime number.' },
+      { id: 'MQ17', subject: 'math', topic: 'Mensuration', difficulty: 'Easy', q: 'Area of a circle with radius 7 cm (π = 22/7):', options: ['144 cm²', '154 cm²', '164 cm²', '176 cm²'], correct: 1, exp: '(22/7) × 7 × 7 = 154 cm².' },
+      { id: 'MQ18', subject: 'math', topic: 'Trigonometry', difficulty: 'Easy', q: 'Value of sin²30° + cos²30° is:', options: ['0', '1/2', '1', '2'], correct: 2, exp: 'Identity sin²θ + cos²θ = 1.' },
+      // Reasoning
+      { id: 'RQ01', subject: 'reasoning', topic: 'Number Series', difficulty: 'Easy', q: 'Find the missing number: 3, 6, 12, 24, ?', options: ['36', '42', '48', '54'], correct: 2, exp: 'Each term doubles: 24 × 2 = 48.' },
+      { id: 'RQ02', subject: 'reasoning', topic: 'Number Series', difficulty: 'Medium', q: 'Find the next term: 2, 5, 10, 17, 26, ?', options: ['35', '36', '37', '39'], correct: 2, exp: 'Pattern: n² + 1 ⇒ 6² + 1 = 37.' },
+      { id: 'RQ03', subject: 'reasoning', topic: 'Analogies', difficulty: 'Easy', q: 'Book : Reading :: Fork : ?', options: ['Drawing', 'Writing', 'Eating', 'Stirring'], correct: 2, exp: 'A Book is used for Reading; a Fork is used for Eating.' },
+      { id: 'RQ04', subject: 'reasoning', topic: 'Analogies', difficulty: 'Hard', q: '4 : 68 :: 5 : ?', options: ['120', '125', '130', '135'], correct: 2, exp: 'Pattern: n³ + n ⇒ 5³ + 5 = 130.' },
+      { id: 'RQ05', subject: 'reasoning', topic: 'Coding and Decoding', difficulty: 'Easy', q: 'If CAT is coded as DBU, how is DOG coded?', options: ['EPH', 'EPF', 'FOH', 'DPH'], correct: 0, exp: 'Each letter shifts +1: D→E, O→P, G→H.' },
+      { id: 'RQ06', subject: 'reasoning', topic: 'Alphabetical Series', difficulty: 'Easy', q: 'Complete: A, C, F, J, ?', options: ['M', 'N', 'O', 'P'], correct: 2, exp: 'Gaps +2, +3, +4, +5 ⇒ J(10)+5 = O(15).' },
+      { id: 'RQ07', subject: 'reasoning', topic: 'Relationships', difficulty: 'Medium', q: 'Pointing to a man, a woman said "His mother is the only daughter of my mother." How is she related to him?', options: ['Sister', 'Mother', 'Aunt', 'Grandmother'], correct: 1, exp: '"Only daughter of my mother" is the woman herself.' },
+      { id: 'RQ08', subject: 'reasoning', topic: 'Mathematical Operations', difficulty: 'Easy', q: 'If + means × and - means ÷, find: 6 + 4 - 2', options: ['10', '12', '14', '8'], correct: 1, exp: '6 × 4 ÷ 2 = 12.' },
+      { id: 'RQ09', subject: 'reasoning', topic: 'Classification', difficulty: 'Easy', q: 'Find the odd one out:', options: ['Square', 'Rectangle', 'Triangle', 'Circle'], correct: 3, exp: 'Circle has no straight sides or vertices.' },
+      { id: 'RQ10', subject: 'reasoning', topic: 'Syllogism', difficulty: 'Medium', q: 'All pens are books. All books are papers. Conclusion: All pens are papers.', options: ['Definitely True', 'Definitely False', 'Cannot be determined', 'Partially True'], correct: 0, exp: 'Pens ⊂ Books ⊂ Papers ⇒ Definitely True.' },
+      { id: 'RQ11', subject: 'reasoning', topic: 'Puzzle Solving', difficulty: 'Medium', q: 'A is taller than B, B is taller than C, D is taller than A. Who is shortest?', options: ['A', 'B', 'C', 'D'], correct: 2, exp: 'Order: D > A > B > C. Shortest is C.' },
+      { id: 'RQ12', subject: 'reasoning', topic: 'Analytical Reasoning', difficulty: 'Medium', q: 'How many degrees does the minute hand move in 15 minutes?', options: ['45°', '60°', '90°', '120°'], correct: 2, exp: '6°/min × 15 min = 90°.' },
+      // GA
+      { id: 'GQ01', subject: 'ga', topic: 'Indian Constitution', difficulty: 'Easy', q: 'Which Article abolishes Untouchability?', options: ['Article 14', 'Article 15', 'Article 17', 'Article 21'], correct: 2, exp: 'Article 17 abolishes untouchability.' },
+      { id: 'GQ02', subject: 'ga', topic: 'Indian Constitution', difficulty: 'Medium', q: 'Which Amendment is known as the "Mini-Constitution"?', options: ['42nd', '44th', '73rd', '86th'], correct: 0, exp: '42nd Constitutional Amendment Act (1976).' },
+      { id: 'GQ03', subject: 'ga', topic: 'Indian Constitution', difficulty: 'Hard', q: 'Which Article empowers the Supreme Court to issue writs?', options: ['Article 21', 'Article 32', 'Article 226', 'Article 368'], correct: 1, exp: 'Article 32 (SC); Article 226 is for High Courts.' },
+      { id: 'GQ04', subject: 'ga', topic: 'Indian Freedom Movement', difficulty: 'Easy', q: 'Who gave the slogan "Do or Die" during Quit India Movement?', options: ['Subhas Chandra Bose', 'Mahatma Gandhi', 'Bhagat Singh', 'Tilak'], correct: 1, exp: 'Mahatma Gandhi gave "Do or Die" in 1942.' },
+      { id: 'GQ05', subject: 'ga', topic: 'Indian History', difficulty: 'Easy', q: 'Who founded the Maurya Empire?', options: ['Ashoka', 'Bindusara', 'Chandragupta Maurya', 'Chanakya'], correct: 2, exp: 'Chandragupta Maurya founded it in 322 BCE.' },
+      { id: 'GQ06', subject: 'ga', topic: 'Physics', difficulty: 'Easy', q: 'What is the SI unit of Force?', options: ['Joule', 'Watt', 'Newton', 'Pascal'], correct: 2, exp: 'Force is measured in Newton (N).' },
+      { id: 'GQ07', subject: 'ga', topic: 'Chemistry', difficulty: 'Easy', q: 'Which gas is most abundant in Earth’s atmosphere?', options: ['Oxygen', 'Nitrogen', 'CO2', 'Argon'], correct: 1, exp: 'Nitrogen (~78%).' },
+      { id: 'GQ08', subject: 'ga', topic: 'Biology', difficulty: 'Easy', q: 'Which organelle is the "Powerhouse of the Cell"?', options: ['Ribosome', 'Nucleus', 'Mitochondria', 'Golgi Body'], correct: 2, exp: 'Mitochondria generate ATP energy.' },
+      { id: 'GQ09', subject: 'ga', topic: 'Computer Awareness', difficulty: 'Easy', q: 'What does CPU stand for?', options: ['Central Process Unit', 'Central Processing Unit', 'Computer Personal Unit', 'Control Unit'], correct: 1, exp: 'Central Processing Unit.' },
+      { id: 'GQ10', subject: 'ga', topic: 'Important Organisations', difficulty: 'Easy', q: 'Where is ISRO headquartered?', options: ['Mumbai', 'New Delhi', 'Bengaluru', 'Hyderabad'], correct: 2, exp: 'ISRO HQ is in Bengaluru.' },
+      { id: 'GQ11', subject: 'ga', topic: 'Environment', difficulty: 'Medium', q: 'World Environment Day is observed on:', options: ['22 April', '5 June', '16 September', '11 July'], correct: 1, exp: '5 June every year.' },
+      { id: 'GQ12', subject: 'ga', topic: 'Awards and Honours', difficulty: 'Easy', q: 'Highest civilian award of India:', options: ['Padma Vibhushan', 'Bharat Ratna', 'Param Vir Chakra', 'Padma Shri'], correct: 1, exp: 'Bharat Ratna.' },
+    ];
+
+    const PYQ_LIBRARY = [
+      { year: '2026', phase: 'Upcoming CBT-1', shift: 'All Shifts', status: 'Not Yet Released', source: 'RRB Official Portal', url: 'https://www.rrbcdg.gov.in' },
+      { year: '2025', phase: 'CEN 06/2024 CBT-1 Cycle', shift: 'Notice Archive', status: 'Official Portal Only', source: 'RRB Chandigarh', url: 'https://www.rrbcdg.gov.in' },
+      { year: '2024', phase: 'CEN 06/2024 Notification', shift: 'Official Syllabus', status: 'Verified Official', source: 'RRB Chandigarh', url: 'https://www.rrbcdg.gov.in' },
+      { year: '2022', phase: 'CEN 01/2019 CBT-2', shift: 'Levels 2 / 3 / 5', status: 'Portal Archive', source: 'RRB Official', url: 'https://www.rrbcdg.gov.in' },
+      { year: '2021', phase: 'CEN 01/2019 CBT-1 (Phases 2–7)', shift: 'Multiple Shifts', status: 'Memory-Based Ref', source: 'Regional RRB', url: 'https://www.rrbcdg.gov.in' },
+      { year: '2020', phase: 'CEN 01/2019 CBT-1 (Phase 1)', shift: 'Dec 2020 Shifts', status: 'Memory-Based Ref', source: 'Regional RRB', url: 'https://www.rrbcdg.gov.in' },
+    ];
+
+    /* -------------------- 4. APP STATE -------------------- */
+    let activeStudentId = null;
+    let studentState = null;
+    let activeTab = 'overview';
+    let syllabusFilter = 'all';
+    let mistakeFilter = 'all';
+    let practiceSet = [];
+    let practiceAnswers = {};
+    let practiceSubmitted = false;
+    let practiceCfg = { subject: 'all', difficulty: 'all', count: 10, unattemptedOnly: false };
+    let activeExam = null;
+    let examTimerId = null;
+    let chartInstances = [];
+    let countdownTimerId = null;
+    let sidebarCollapsed = false;
+
+    /* -------------------- 5. HELPERS -------------------- */
+    function todayStr() { return new Date().toISOString().split('T')[0]; }
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function randomizeQ(q) {
+      const opts = shuffle(q.options.map((text, idx) => ({ text, ok: idx === q.correct })));
+      return { ...q, options: opts.map(o => o.text), correct: opts.findIndex(o => o.ok) };
+    }
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+    function getCountdown(iso) {
+      const diff = Math.max(0, new Date(iso).getTime() - Date.now());
+      return {
+        days: Math.floor(diff / 86400000),
+        hours: Math.floor((diff / 3600000) % 24),
+        minutes: Math.floor((diff / 60000) % 60),
+        seconds: Math.floor((diff / 1000) % 60),
+      };
+    }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.innerHTML = `<span class="text-cyan-400">✦</span> <span>${msg}</span>`;
+      el.classList.remove('hidden'); el.classList.add('flex');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 3200);
+    }
+
+    function defaultPlanner(sid) {
+      const items = [
+        { d: 0, s: 'math', t: 'Time and Work', sub: 'Combined rates & LCM method', q: 15, m: 45 },
+        { d: 0, s: 'reasoning', t: 'Number Series', sub: 'Squares, cubes & alternating', q: 15, m: 35 },
+        { d: 0, s: 'ga', t: 'Indian Constitution', sub: 'Fundamental Rights & Articles', q: 20, m: 30 },
+        { d: 1, s: 'math', t: 'Percentage', sub: 'Successive % & fractions', q: 20, m: 45 },
+        { d: 1, s: 'reasoning', t: 'Coding and Decoding', sub: 'Letter shifts & numbers', q: 15, m: 35 },
+        { d: 1, s: 'ga', t: 'Indian Freedom Movement', sub: '1857–1947 timeline', q: 20, m: 40 },
+      ];
+      const base = new Date();
+      return items.map((it, idx) => {
+        const dt = new Date(base); dt.setDate(base.getDate() + it.d);
+        return { id: `${sid}_t_${idx+1}`, date: dt.toISOString().split('T')[0], subject: it.s, topic: it.t, subtopic: it.sub, targetQs: it.q, estMins: it.m, done: false, notes: '' };
+      });
+    }
+
+    function createInitialState(sid) {
+      return {
+        studentId: sid,
+        topicProgress: {},
+        attemptedIds: [],
+        testHistory: [],
+        mistakes: [],
+        planner: defaultPlanner(sid),
+        studyLog: [
+          { d: 'Mon', m: 120 }, { d: 'Tue', m: 95 }, { d: 'Wed', m: 145 },
+          { d: 'Thu', m: 110 }, { d: 'Fri', m: 130 }, { d: 'Sat', m: 170 }, { d: 'Sun', m: 90 },
+        ],
+      };
+    }
+
+    function loadState(sid) {
+      try {
+        const raw = localStorage.getItem(STUDENTS[sid].storageKey);
+        if (raw) return { ...createInitialState(sid), ...JSON.parse(raw) };
+      } catch (e) {}
+      return createInitialState(sid);
+    }
+
+    function saveState() {
+      if (!activeStudentId || !studentState) return;
+      try { localStorage.setItem(STUDENTS[activeStudentId].storageKey, JSON.stringify(studentState)); } catch (e) {}
+    }
+
+    /* -------------------- 6. LOGIN SCREEN -------------------- */
+    function renderLoginCards() {
+      const wrap = document.getElementById('login-cards');
+      wrap.innerHTML = Object.values(STUDENTS).map(st => {
+        const cd = getCountdown(st.examDate);
+        return `
+          <button onclick="loginStudent('${st.id}')" class="group text-left bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col gap-5">
+            <div class="flex items-center justify-between">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${st.avatarGrad} text-white flex items-center justify-center text-2xl font-extrabold shadow-md">${st.initials}</div>
+              <span class="px-3 py-1 rounded-full border text-xs font-bold ${st.badgeCls}">Exam: ${st.examLabel}</span>
+            </div>
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 group-hover:text-indigo-700 transition">${st.name}</h2>
+              <p class="text-sm text-slate-500 mt-0.5">${st.tagline}</p>
+            </div>
+            <div class="rounded-2xl p-4 bg-gradient-to-r ${st.accentGrad} shadow-inner">
+              <div class="text-[11px] uppercase tracking-wider text-white/80 font-semibold mb-2">Live Countdown to CBT-1 Deadline</div>
+              <div class="grid grid-cols-4 gap-2 text-center text-white">
+                <div class="bg-white/15 rounded-xl py-2"><div class="text-lg font-extrabold">${String(cd.days).padStart(2,'0')}</div><div class="text-[10px] uppercase">Days</div></div>
+                <div class="bg-white/15 rounded-xl py-2"><div class="text-lg font-extrabold">${String(cd.hours).padStart(2,'0')}</div><div class="text-[10px] uppercase">Hrs</div></div>
+                <div class="bg-white/15 rounded-xl py-2"><div class="text-lg font-extrabold">${String(cd.minutes).padStart(2,'0')}</div><div class="text-[10px] uppercase">Min</div></div>
+                <div class="bg-white/15 rounded-xl py-2"><div class="text-lg font-extrabold">${String(cd.seconds).padStart(2,'0')}</div><div class="text-[10px] uppercase">Sec</div></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span class="font-mono bg-slate-100 px-2.5 py-1 rounded-lg">${st.storageKey}</span>
+              <span class="text-indigo-600 font-bold">Open Workspace →</span>
+            </div>
+          </button>`;
+      }).join('');
+    }
+
+    function loginStudent(sid) {
+      activeStudentId = sid;
+      studentState = loadState(sid);
+      activeTab = 'overview';
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      renderShell();
+      renderView();
+    }
+
+    function logoutToProfiles() {
+      activeStudentId = null;
+      studentState = null;
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      renderLoginCards();
+    }
+
+    function quickSwitchStudent() {
+      const next = activeStudentId === 'vidyadhar' ? 'sravya' : 'vidyadhar';
+      loginStudent(next);
+      toast(`Switched to ${STUDENTS[next].name}`);
+    }
+
+    /* -------------------- 7. SHELL & NAV -------------------- */
+    function renderShell() {
+      const st = STUDENTS[activeStudentId];
+      document.getElementById('sb-avatar').textContent = st.initials;
+      document.getElementById('sb-avatar').className = `w-10 h-10 rounded-xl bg-gradient-to-br ${st.avatarGrad} text-white flex items-center justify-center font-extrabold shrink-0 shadow-sm`;
+      document.getElementById('sb-name').textContent = st.name;
+      const sw = document.getElementById('topbar-switch-btn');
+      sw.textContent = `${st.name} ⇄`;
+      sw.className = `px-3 py-1.5 rounded-full border text-xs font-bold transition hover:opacity-80 ${st.badgeCls}`;
+      document.getElementById('topbar-date').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      updateCountdowns();
+
+      document.getElementById('sidebar-nav').innerHTML = NAV_ITEMS.map(item => {
+        const active = item.id === activeTab;
+        return `
+          <button onclick="switchTab('${item.id}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition ${active ? `bg-gradient-to-r ${st.accentGrad} text-white shadow-sm` : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${item.icon}"/></svg>
+            <span class="sb-text truncate">${item.label}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function updateCountdowns() {
+      if (!activeStudentId) return;
+      const cd = getCountdown(STUDENTS[activeStudentId].examDate);
+      const el = document.getElementById('topbar-countdown');
+      if (el) el.innerHTML = `<span class="text-cyan-400">⏱</span> ${cd.days}d ${cd.hours}h ${cd.minutes}m`;
+    }
+
+    function switchTab(id) {
+      activeTab = id;
+      toggleMobileMenu(false);
+      renderShell();
+      renderView();
+    }
+
+    function toggleMobileMenu(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('mobile-backdrop');
+      if (open) { sb.classList.remove('mobile-closed'); sb.classList.add('mobile-open'); bd.classList.remove('hidden'); }
+      else { sb.classList.add('mobile-closed'); sb.classList.remove('mobile-open'); bd.classList.add('hidden'); }
+    }
+
+    function toggleSidebarCollapse() {
+      sidebarCollapsed = !sidebarCollapsed;
+      const sb = document.getElementById('sidebar');
+      sb.classList.toggle('w-64', !sidebarCollapsed);
+      sb.classList.toggle('w-20', sidebarCollapsed);
+      sb.querySelectorAll('.sb-text').forEach(el => el.classList.toggle('hidden', sidebarCollapsed));
+    }
+
+    function destroyCharts() {
+      chartInstances.forEach(c => c.destroy());
+      chartInstances = [];
+    }
+
+    /* -------------------- 8. COMPUTED STATS -------------------- */
+    function computeStats() {
+      const totalTopics = SYLLABUS_TOPICS.length;
+      const doneTopics = Object.values(studentState.topicProgress).filter(v => v === 'completed').length;
+      const syllabusPct = Math.round((doneTopics / totalTopics) * 100);
+      const todayTasks = studentState.planner.filter(t => t.date === todayStr());
+      const todayDone = todayTasks.filter(t => t.done).length;
+      const dailyPct = todayTasks.length ? Math.round((todayDone / todayTasks.length) * 100) : 0;
+      const h = studentState.testHistory;
+      const cTot = h.reduce((s, x) => s + x.correct, 0);
+      const wTot = h.reduce((s, x) => s + x.incorrect, 0);
+      const overallAcc = cTot + wTot > 0 ? Math.round((cTot / (cTot + wTot)) * 100) : 0;
+      const subjStats = SUBJECTS.map(sub => {
+        const ts = SYLLABUS_TOPICS.filter(t => t.subject === sub.id);
+        const dn = ts.filter(t => studentState.topicProgress[t.id] === 'completed').length;
+        let sc = 0, sw = 0;
+        h.forEach(t => { if (t.subjectStats && t.subjectStats[sub.id]) { sc += t.subjectStats[sub.id].correct; sw += t.subjectStats[sub.id].incorrect; } });
+        const weak = [...new Set(studentState.mistakes.filter(m => m.subject === sub.id && !m.mastered).map(m => m.topic))].slice(0, 3);
+        return { ...sub, done: dn, total: ts.length, pct: Math.round((dn / ts.length) * 100), attempted: sc + sw, accuracy: sc + sw > 0 ? Math.round((sc / (sc + sw)) * 100) : 0, weak };
+      });
+      return { totalTopics, doneTopics, syllabusPct, todayTasks, todayDone, dailyPct, overallAcc, attemptedQs: studentState.attemptedIds.length, latestMock: h[0]?.score ?? '—', subjStats };
+    }
+
+    /* -------------------- 9. MAIN VIEW ROUTER -------------------- */
+    function renderView() {
+      destroyCharts();
+      document.getElementById('topbar-title').textContent = NAV_ITEMS.find(n => n.id === activeTab)?.label || '';
+      const mc = document.getElementById('main-content');
+      const st = STUDENTS[activeStudentId];
+      const stats = computeStats();
+
+      if (activeTab === 'overview') {
+        const cd = getCountdown(st.examDate);
+        mc.innerHTML = `
+          <div class="rounded-3xl bg-gradient-to-r ${st.accentGrad} p-6 sm:p-8 text-white shadow-lg">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div>
+                <div class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold mb-3">🔥 Exam Deadline: ${st.examLabel}</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">Welcome back, ${st.name}!</h2>
+                <p class="text-white/85 text-sm mt-1 max-w-xl">Track your daily checklist, master all 54 official topics, and sharpen your CBT-1 speed & accuracy.</p>
+                <div class="flex flex-wrap gap-2 mt-5">
+                  <button onclick="switchTab('syllabus')" class="bg-white text-slate-900 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-sm">Continue Studying</button>
+                  <button onclick="switchTab('practice'); loadPracticeQs();" class="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/20">Start Topic Test</button>
+                  <button onclick="startFullMock()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">Start Full Mock</button>
+                  <button onclick="switchTab('mistakes')" class="bg-white/15 hover:bg-white/25 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-white/20">Mistakes (${studentState.mistakes.filter(m=>!m.mastered).length})</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-4 gap-2 text-center w-full lg:w-72 shrink-0">
+                <div class="bg-white/15 rounded-xl p-2.5"><div class="text-xl font-extrabold">${String(cd.days).padStart(2,'0')}</div><div class="text-[10px] uppercase">Days</div></div>
+                <div class="bg-white/15 rounded-xl p-2.5"><div class="text-xl font-extrabold">${String(cd.hours).padStart(2,'0')}</div><div class="text-[10px] uppercase">Hrs</div></div>
+                <div class="bg-white/15 rounded-xl p-2.5"><div class="text-xl font-extrabold">${String(cd.minutes).padStart(2,'0')}</div><div class="text-[10px] uppercase">Min</div></div>
+                <div class="bg-white/15 rounded-xl p-2.5"><div class="text-xl font-extrabold">${String(cd.seconds).padStart(2,'0')}</div><div class="text-[10px] uppercase">Sec</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-500">Daily Completion</div><div class="text-2xl font-extrabold text-emerald-600 mt-1">${stats.dailyPct}%</div><div class="text-[11px] text-slate-400">${stats.todayDone}/${stats.todayTasks.length} tasks today</div></div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-500">Syllabus Completed</div><div class="text-2xl font-extrabold text-purple-600 mt-1">${stats.syllabusPct}%</div><div class="text-[11px] text-slate-400">${stats.doneTopics}/${stats.totalTopics} topics</div></div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-500">Questions Attempted</div><div class="text-2xl font-extrabold text-sky-600 mt-1">${stats.attemptedQs}</div><div class="text-[11px] text-slate-400">Overall Acc: ${stats.overallAcc}%</div></div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm"><div class="text-xs font-semibold text-slate-500">Latest Mock Score</div><div class="text-2xl font-extrabold text-orange-600 mt-1">${stats.latestMock}</div><div class="text-[11px] text-slate-400">${studentState.testHistory.length} tests taken</div></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            ${stats.subjStats.map(s => `
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                <div class="h-2 bg-gradient-to-r ${s.grad}"></div>
+                <div class="p-5 flex-1 flex flex-col gap-3">
+                  <div class="flex items-start justify-between">
+                    <div><h3 class="font-bold text-slate-900 text-sm">${s.name}</h3><p class="text-xs text-slate-500">${s.examCount} Qs in CBT-1</p></div>
+                    <span class="text-xs font-extrabold text-slate-700">${s.pct}%</span>
+                  </div>
+                  <div class="w-full bg-slate-100 rounded-full h-2"><div class="h-2 rounded-full bg-gradient-to-r ${s.grad}" style="width:${s.pct}%"></div></div>
+                  <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-slate-50 rounded-xl p-2"><div class="text-slate-400">Attempted</div><div class="font-bold text-slate-800">${s.attempted} Qs</div></div>
+                    <div class="bg-slate-50 rounded-xl p-2"><div class="text-slate-400">Accuracy</div><div class="font-bold text-slate-800">${s.accuracy}%</div></div>
+                  </div>
+                  <div class="text-xs"><span class="text-slate-500 font-semibold">Weak: </span><span class="text-rose-600">${s.weak.length ? s.weak.join(', ') : 'None yet'}</span></div>
+                  <button onclick="startSectional('${s.id}')" class="mt-auto w-full py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r ${s.grad}">Start Sectional Test</button>
+                </div>
+              </div>`).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><h3 class="font-bold text-sm mb-3">Subject Accuracy (%)</h3><canvas id="ov-bar" height="190"></canvas></div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><h3 class="font-bold text-sm mb-3">Weekly Study Minutes</h3><canvas id="ov-line" height="190"></canvas></div>
+          </div>
+        `;
+        setTimeout(() => {
+          const b = document.getElementById('ov-bar');
+          if (b && window.Chart) chartInstances.push(new Chart(b, { type: 'bar', data: { labels: stats.subjStats.map(s=>s.shortName), datasets: [{ label: 'Accuracy %', data: stats.subjStats.map(s=>s.accuracy), backgroundColor: stats.subjStats.map(s=>s.color), borderRadius: 8 }] }, options: { scales: { y: { beginAtZero: true, max: 100 } }, plugins: { legend: { display: false } } } }));
+          const l = document.getElementById('ov-line');
+          if (l && window.Chart) chartInstances.push(new Chart(l, { type: 'line', data: { labels: studentState.studyLog.map(x=>x.d), datasets: [{ label: 'Minutes', data: studentState.studyLog.map(x=>x.m), borderColor: '#6366F1', backgroundColor: 'rgba(99,102,241,0.1)', fill: true, tension: 0.35 }] }, options: { plugins: { legend: { display: false } } } }));
+        }, 0);
+      }
+
+      else if (activeTab === 'planner') {
+        mc.innerHTML = `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div><h2 class="text-xl font-extrabold">Daily Study Planner</h2><p class="text-sm text-slate-500">Checklist for ${st.name} • Today’s completion: <strong class="text-emerald-600">${stats.dailyPct}%</strong></p></div>
+          </div>
+          <div class="space-y-3">
+            ${studentState.planner.map(t => {
+              const s = SUBJECTS.find(x => x.id === t.subject);
+              return `
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="togglePlannerTask('${t.id}')" class="w-5 h-5 mt-1 accent-emerald-600 cursor-pointer" />
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${t.date}</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-full ${s.lightBg} ${s.textCls}">${s.shortName}</span>
+                        <strong class="${t.done ? 'line-through text-slate-400' : 'text-slate-900'}">${t.topic}</strong>
+                      </div>
+                      <p class="text-xs text-slate-500 mt-1">${t.subtopic} • Target: ${t.targetQs} Qs • Est: ${t.estMins} min</p>
+                      <input type="text" value="${t.notes || ''}" onchange="updateTaskNote('${t.id}', this.value)" placeholder="Add personal note..." class="mt-2 text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 w-full sm:w-80" />
+                    </div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+      }
+
+      else if (activeTab === 'syllabus') {
+        const list = SYLLABUS_TOPICS.filter(t => syllabusFilter === 'all' || t.subject === syllabusFilter);
+        mc.innerHTML = `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div><h2 class="text-xl font-extrabold">Complete Official Syllabus (${SYLLABUS_TOPICS.length} Topics)</h2><p class="text-sm text-slate-500">Click Open Lesson for detailed formulas, steps, shortcuts & 3 worked examples.</p></div>
+            <div class="flex flex-wrap gap-2">
+              ${['all','math','reasoning','ga'].map(f => `<button onclick="syllabusFilter='${f}';renderView();" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border capitalize ${syllabusFilter===f ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white border-slate-200 text-slate-600'}">${f==='all'?'All':SUBJECTS.find(s=>s.id===f).shortName}</button>`).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${list.map(t => {
+              const s = SUBJECTS.find(x => x.id === t.subject);
+              const val = studentState.topicProgress[t.id] || 'not_started';
+              return `
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col gap-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${s.lightBg} ${s.textCls}">${s.shortName}</span><h3 class="font-bold text-slate-900 mt-1 text-sm">${t.name}</h3></div>
+                    <span class="text-[11px] font-semibold text-slate-400">${t.weight}</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 mt-auto pt-2 border-t border-slate-100">
+                    <select onchange="setTopicProgress('${t.id}', this.value)" class="text-xs font-semibold rounded-lg border border-slate-200 px-2 py-1.5 bg-slate-50">
+                      <option value="not_started" ${val==='not_started'?'selected':''}>Not Started</option>
+                      <option value="in_progress" ${val==='in_progress'?'selected':''}>In Progress</option>
+                      <option value="completed" ${val==='completed'?'selected':''}>Completed ✓</option>
+                    </select>
+                    <button onclick="openLessonModal('${t.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold">Open Lesson</button>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+      }
+
+      else if (activeTab === 'practice') {
+        mc.innerHTML = `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div><h2 class="text-xl font-extrabold">Topic-Wise Practice Engine</h2><p class="text-xs sm:text-sm text-slate-500">Refresh avoids recently attempted questions and safely shuffles answer order.</p></div>
+              <button onclick="loadPracticeQs()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm">↻ Refresh Questions</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <select onchange="practiceCfg.subject=this.value" class="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-slate-50">
+                <option value="all" ${practiceCfg.subject==='all'?'selected':''}>All Subjects</option>
+                ${SUBJECTS.map(s=>`<option value="${s.id}" ${practiceCfg.subject===s.id?'selected':''}>${s.shortName}</option>`).join('')}
+              </select>
+              <select onchange="practiceCfg.difficulty=this.value" class="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-slate-50">
+                <option value="all" ${practiceCfg.difficulty==='all'?'selected':''}>All Difficulties</option>
+                <option value="Easy" ${practiceCfg.difficulty==='Easy'?'selected':''}>Easy</option>
+                <option value="Medium" ${practiceCfg.difficulty==='Medium'?'selected':''}>Medium</option>
+                <option value="Hard" ${practiceCfg.difficulty==='Hard'?'selected':''}>Hard</option>
+              </select>
+              <select onchange="practiceCfg.count=Number(this.value)" class="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-slate-50">
+                ${[5,10,15,20].map(n=>`<option value="${n}" ${practiceCfg.count===n?'selected':''}>${n} Questions</option>`).join('')}
+              </select>
+              <label class="flex items-center gap-2 text-xs font-semibold bg-slate-50 rounded-xl px-3 border border-slate-200">
+                <input type="checkbox" ${practiceCfg.unattemptedOnly?'checked':''} onchange="practiceCfg.unattemptedOnly=this.checked" /> Unattempted Only
+              </label>
+            </div>
+          </div>
+          <div id="practice-list" class="space-y-4">
+            ${practiceSet.length === 0
+              ? `<div class="bg-white rounded-2xl p-10 text-center border border-slate-200"><p class="text-slate-500 text-sm mb-4">Click <strong>Refresh Questions</strong> to load a randomized set.</p><button onclick="loadPracticeQs()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold">Generate Practice Set</button></div>`
+              : practiceSet.map((q, idx) => `
+                  <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="flex justify-between text-xs text-slate-500 mb-2"><span><strong>Q${idx+1}</strong> • ${q.topic} • ${q.difficulty}</span><span class="font-mono">ID: ${q.id}</span></div>
+                    <p class="font-semibold text-slate-900 mb-3">${q.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      ${q.options.map((opt, oi) => {
+                        let cls = 'border-slate-200 hover:bg-slate-50';
+                        if (practiceSubmitted) {
+                          if (oi === q.correct) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+                          else if (oi === practiceAnswers[idx]) cls = 'border-rose-500 bg-rose-50 text-rose-900 font-bold';
+                        } else if (practiceAnswers[idx] === oi) cls = 'border-indigo-600 bg-indigo-50 text-indigo-900 font-bold';
+                        return `<button ${practiceSubmitted?'disabled':''} onclick="practiceAnswers[${idx}]=${oi};renderView();" class="text-left px-4 py-3 rounded-xl border-2 text-sm transition ${cls}"><strong>${String.fromCharCode(65+oi)}.</strong> ${opt}</button>`;
+                      }).join('')}
+                    </div>
+                    ${practiceSubmitted ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs"><strong class="text-indigo-700">Explanation:</strong> ${q.exp}</div>` : ''}
+                  </div>`).join('') + `
+                  <div class="flex justify-end gap-3">
+                    ${!practiceSubmitted
+                      ? `<button onclick="submitPractice()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl text-sm font-bold">Submit Practice & Save Mistakes</button>`
+                      : `<button onclick="loadPracticeQs()" class="bg-indigo-600 text-white px-6 py-3 rounded-xl text-sm font-bold">Load Fresh Set</button>`}
+                  </div>`
+            }
+          </div>`;
+      }
+
+      else if (activeTab === 'sectional') {
+        mc.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-3 gap-5">${SUBJECTS.map(s => {
+          const av = QUESTION_BANK.filter(q => q.subject === s.id).length;
+          return `
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
+              <div class="h-2 rounded-full bg-gradient-to-r ${s.grad} mb-4"></div>
+              <h3 class="text-lg font-extrabold">${s.name}</h3>
+              <p class="text-xs text-slate-500 mt-1 mb-4">CBT-1 target: ${s.examCount} Qs • Built-in unique bank: <strong>${av} Qs</strong></p>
+              <div class="text-xs text-slate-600 bg-slate-50 rounded-xl p-3 mb-5 space-y-1"><div>• Timer: ${av} minutes</div><div>• Marking: +1 / -1/3 Negative</div><div>• Auto-saves mistakes</div></div>
+              <button onclick="startSectional('${s.id}')" class="mt-auto w-full py-2.5 rounded-xl text-white font-bold text-sm bg-gradient-to-r ${s.grad}">Start Sectional Test</button>
+            </div>`;
+        }).join('')}</div>`;
+      }
+
+      else if (activeTab === 'mock') {
+        mc.innerHTML = `
+          <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+            <h2 class="text-2xl font-extrabold mb-2">Full-Length CBT-1 Mock Examination</h2>
+            <p class="text-white/85 text-sm max-w-2xl mb-5">Official Pattern: 100 Qs (40 GA • 30 Math • 30 Reasoning) | 90 Minutes | +1 Correct, -1/3 Incorrect. Features question palette, mark for review, clear response & auto-submit.</p>
+            <button onclick="startFullMock()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold px-6 py-3 rounded-xl text-sm shadow-md">▶ Launch Full CBT Mock (${QUESTION_BANK.length} Unique Bank Qs)</button>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm overflow-x-auto">
+            <h3 class="font-bold mb-3">Mock & Test History (${studentState.testHistory.length})</h3>
+            ${studentState.testHistory.length === 0 ? `<p class="text-sm text-slate-500">No tests attempted yet.</p>` : `
+              <table class="w-full text-sm text-left"><thead class="bg-slate-50 text-slate-500 text-xs uppercase"><tr><th class="p-3">Date</th><th class="p-3">Test</th><th class="p-3">Score</th><th class="p-3">Accuracy</th><th class="p-3">Time</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">${studentState.testHistory.map(h=>`<tr><td class="p-3 text-slate-500">${h.date}</td><td class="p-3 font-semibold">${h.title}</td><td class="p-3 font-extrabold text-indigo-700">${h.score} / ${h.total}</td><td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">${h.accuracy}%</span></td><td class="p-3">${fmtTime(h.timeTaken||0)}</td></tr>`).join('')}</tbody></table>`}
+          </div>`;
+      }
+
+      else if (activeTab === 'pyq') {
+        mc.innerHTML = `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><h2 class="text-xl font-extrabold">Previous Year Papers (2020–2026)</h2><p class="text-sm text-slate-500 mt-1">Verified official source links only — no fabricated PDFs.</p></div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+            <table class="w-full text-sm text-left"><thead class="bg-slate-50 text-slate-500 text-xs uppercase"><tr><th class="p-4">Year</th><th class="p-4">Phase</th><th class="p-4">Status</th><th class="p-4">Official Portal</th></tr></thead>
+            <tbody class="divide-y divide-slate-100">${PYQ_LIBRARY.map(p=>`<tr><td class="p-4 font-extrabold">${p.year}</td><td class="p-4"><div class="font-semibold">${p.phase}</div><div class="text-xs text-slate-500">${p.shift}</div></td><td class="p-4"><span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold">${p.status}</span></td><td class="p-4"><a href="${p.url}" target="_blank" rel="noreferrer" class="text-indigo-600 font-semibold hover:underline text-xs">${p.source} ↗</a></td></tr>`).join('')}</tbody></table>
+          </div>`;
+      }
+
+      else if (activeTab === 'mistakes') {
+        const list = studentState.mistakes.filter(m => mistakeFilter === 'all' || m.subject === mistakeFilter);
+        mc.innerHTML = `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div><h2 class="text-xl font-extrabold">Mistake Notebook (${studentState.mistakes.length})</h2><p class="text-sm text-slate-500">Every wrong answer is permanently logged here for spaced revision.</p></div>
+            <div class="flex flex-wrap gap-2">
+              ${['all','math','reasoning','ga'].map(f=>`<button onclick="mistakeFilter='${f}';renderView();" class="px-3 py-1.5 rounded-xl text-xs font-bold border capitalize ${mistakeFilter===f?'bg-rose-600 text-white border-rose-600':'bg-white border-slate-200 text-slate-600'}">${f}</button>`).join('')}
+            </div>
+          </div>
+          ${list.length===0 ? `<div class="bg-white rounded-2xl p-10 text-center border border-slate-200 text-slate-500 text-sm">No mistakes logged yet!</div>` : `
+            <div class="space-y-3">${list.map(m=>`
+              <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 capitalize">${m.subject} • ${m.topic}</span>
+                  <div class="flex gap-2">
+                    <button onclick="toggleMistakeFlag('${m.id}','bookmarked')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200">${m.bookmarked?'★ Saved':'☆ Save'}</button>
+                    <button onclick="toggleMistakeFlag('${m.id}','mastered')" class="text-xs font-bold px-2.5 py-1 rounded-lg ${m.mastered?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-600'}">${m.mastered?'Mastered ✓':'Mark Mastered'}</button>
+                  </div>
+                </div>
+                <p class="font-semibold text-sm">${m.q}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <div class="p-2.5 rounded-xl bg-rose-50 text-rose-800"><strong>Your Answer:</strong> ${m.options[m.userAnswer]}</div>
+                  <div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-800"><strong>Correct:</strong> ${m.options[m.correctAnswer]}</div>
+                </div>
+                <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl"><strong>Explanation:</strong> ${m.exp}</p>
+              </div>`).join('')}</div>`}`;
+      }
+
+      else if (activeTab === 'analytics') {
+        mc.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><h3 class="font-bold text-sm mb-3">Subject Accuracy (%)</h3><canvas id="an-bar" height="220"></canvas></div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><h3 class="font-bold text-sm mb-3">Syllabus Progress Distribution</h3><canvas id="an-donut" height="220"></canvas></div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-bold mb-3">Actionable Recommendations</h3>
+            <div class="space-y-2 text-sm">${stats.subjStats.map(s=>`<div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><strong>${s.name}:</strong> ${s.attempted===0?'No practice yet. Start a sectional test!':s.accuracy<60?`Accuracy is ${s.accuracy}%. Revise ${s.weak.join(', ')||'core concepts'}.`:`Strong accuracy (${s.accuracy}%)! Push speed under 45s/Q.`}</div>`).join('')}</div>
+          </div>`;
+        setTimeout(() => {
+          const b = document.getElementById('an-bar');
+          if (b && window.Chart) chartInstances.push(new Chart(b, { type: 'bar', data: { labels: stats.subjStats.map(s=>s.shortName), datasets: [{ data: stats.subjStats.map(s=>s.accuracy), backgroundColor: stats.subjStats.map(s=>s.color), borderRadius: 8 }] }, options: { scales: { y: { beginAtZero: true, max: 100 } }, plugins: { legend: { display: false } } } }));
+          const d = document.getElementById('an-donut');
+          if (d && window.Chart) chartInstances.push(new Chart(d, { type: 'doughnut', data: { labels: stats.subjStats.map(s=>s.shortName), datasets: [{ data: stats.subjStats.map(s=>Math.max(1,s.done)), backgroundColor: stats.subjStats.map(s=>s.color) }] } }));
+        }, 0);
+      }
+
+      else if (activeTab === 'revision') {
+        mc.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><h3 class="font-extrabold text-indigo-700">1-Day Review</h3><p class="text-xs text-slate-600 mt-1">Revise yesterday’s mistakes & formulas.</p></div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><h3 class="font-extrabold text-sky-700">3-Day Review</h3><p class="text-xs text-slate-600 mt-1">10-question recall drill on completed topics.</p></div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><h3 class="font-extrabold text-emerald-700">7-Day Review</h3><p class="text-xs text-slate-600 mt-1">Full CBT mock check for long-term retention.</p></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-indigo-600 uppercase">Time & Work</div><div class="font-mono font-bold mt-1">Combined = (x × y) / (x + y)</div></div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-indigo-600 uppercase">Percentage</div><div class="font-mono font-bold mt-1">Net % = a + b + (ab/100)</div></div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-indigo-600 uppercase">Profit & Loss</div><div class="font-mono font-bold mt-1">SP = CP × (100 ± P/L%) / 100</div></div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><div class="text-xs font-bold text-indigo-600 uppercase">Speed Conversion</div><div class="font-mono font-bold mt-1">km/h × (5/18) = m/s</div></div>
+          </div>`;
+      }
+
+      else if (activeTab === 'calendar') {
+        mc.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h2 class="text-xl font-extrabold">January 2027 Exam Calendar</h2>
+            <p class="text-sm text-slate-500">Highlighted exam date for ${st.name}: <strong class="text-rose-600">${st.examLabel}</strong></p>
+            <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-400"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+            <div class="grid grid-cols-7 gap-2">
+              ${'<div></div>'.repeat(5)}
+              ${Array.from({length:31},(_,i)=>{
+                const d = i+1;
+                const isEx = (st.id==='vidyadhar'&&d===5)||(st.id==='sravya'&&d===7);
+                return `<div class="h-14 rounded-xl border p-2 text-xs font-bold flex flex-col justify-between ${isEx?'bg-rose-600 text-white border-rose-600 shadow':'bg-slate-50 text-slate-700 border-slate-100'}"><span>${d}</span>${isEx?'<span class="text-[9px] uppercase">EXAM</span>':''}</div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }
+
+      else if (activeTab === 'settings') {
+        mc.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4 max-w-2xl">
+            <h2 class="text-xl font-extrabold">Data Backup & Restore (${st.name})</h2>
+            <p class="text-xs text-slate-500">Independent storage key: <code class="bg-slate-100 px-1.5 py-0.5 rounded">${st.storageKey}</code></p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="exportBackup()" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700">Export JSON Backup</button>
+              <label class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold cursor-pointer hover:bg-slate-50">Import JSON Backup<input type="file" accept="application/json" onchange="importBackup(event)" class="hidden" /></label>
+              <button onclick="resetStudentData()" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-sm font-bold hover:bg-rose-100">Reset ${st.name} Data</button>
+            </div>
+          </div>`;
+      }
+    }
+
+    /* -------------------- 10. ACTIONS -------------------- */
+    function togglePlannerTask(id) {
+      const t = studentState.planner.find(x => x.id === id);
+      if (t) { t.done = !t.done; saveState(); renderView(); }
+    }
+    function updateTaskNote(id, val) {
+      const t = studentState.planner.find(x => x.id === id);
+      if (t) { t.notes = val; saveState(); }
+    }
+    function setTopicProgress(id, val) {
+      studentState.topicProgress[id] = val; saveState(); toast('Topic progress saved.');
+    }
+    function toggleMistakeFlag(id, flag) {
+      const m = studentState.mistakes.find(x => x.id === id);
+      if (m) { m[flag] = !m[flag]; saveState(); renderView(); }
+    }
+    function loadPracticeQs() {
+      let pool = QUESTION_BANK.filter(q => (practiceCfg.subject==='all'||q.subject===practiceCfg.subject) && (practiceCfg.difficulty==='all'||q.difficulty===practiceCfg.difficulty));
+      const fresh = shuffle(pool.filter(q => !studentState.attemptedIds.includes(q.id)));
+      const seen = shuffle(pool.filter(q => studentState.attemptedIds.includes(q.id)));
+      pool = practiceCfg.unattemptedOnly && fresh.length ? fresh : [...fresh, ...seen];
+      practiceSet = pool.slice(0, Math.min(practiceCfg.count, pool.length)).map(randomizeQ);
+      practiceAnswers = {}; practiceSubmitted = false;
+      renderView();
+      toast(`Loaded ${practiceSet.length} randomized questions!`);
+    }
+    function submitPractice() {
+      let correct = 0, incorrect = 0;
+      const subj = { math: {correct:0,incorrect:0}, reasoning: {correct:0,incorrect:0}, ga: {correct:0,incorrect:0} };
+      practiceSet.forEach((q, idx) => {
+        const a = practiceAnswers[idx];
+        if (a !== undefined) {
+          if (!studentState.attemptedIds.includes(q.id)) studentState.attemptedIds.push(q.id);
+          if (a === q.correct) { correct++; subj[q.subject].correct++; }
+          else {
+            incorrect++; subj[q.subject].incorrect++;
+            if (!studentState.mistakes.some(m => m.questionId === q.id)) {
+              studentState.mistakes.unshift({ id: `m_${Date.now()}_${q.id}`, questionId: q.id, q: q.q, options: q.options, userAnswer: a, correctAnswer: q.correct, exp: q.exp, subject: q.subject, topic: q.topic, difficulty: q.difficulty, date: todayStr(), bookmarked: false, mastered: false });
+            }
+          }
+        }
+      });
+      const score = Number((correct - incorrect/3).toFixed(2));
+      const acc = correct+incorrect>0 ? Math.round((correct/(correct+incorrect))*100) : 0;
+      studentState.testHistory.unshift({ id: `p_${Date.now()}`, date: todayStr(), title: 'Topic Practice', total: practiceSet.length, correct, incorrect, score, accuracy: acc, timeTaken: 0, subjectStats: subj });
+      practiceSubmitted = true; saveState(); renderView();
+      toast(`Practice saved! Score: ${score} (${acc}%)`);
+    }
+
+    /* -------------------- 11. LESSON MODAL -------------------- */
+    function openLessonModal(tid) {
+      const topic = SYLLABUS_TOPICS.find(t => t.id === tid);
+      const isTW = tid === 'm8';
+      const el = document.getElementById('lesson-modal');
+      el.classList.remove('hidden'); el.classList.add('flex');
+      el.innerHTML = `
+        <div class="w-full max-w-2xl bg-white h-full overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+          <div class="flex items-start justify-between border-b border-slate-100 pb-4">
+            <div><span class="text-xs font-bold uppercase text-indigo-600">Teaching Module</span><h2 class="text-2xl font-extrabold mt-1">${topic.name}</h2></div>
+            <button onclick="document.getElementById('lesson-modal').classList.add('hidden')" class="p-2 rounded-xl hover:bg-slate-100 font-bold">✕</button>
+          </div>
+          ${isTW ? `
+            <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+              <p><strong>1. Concept:</strong> Convert total days into 1-day work fractions (rates). Rates add directly; days do not.</p>
+              <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 font-mono font-bold text-indigo-900">Work = Rate × Time | Combined Rate = 1/x + 1/y</div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <span class="text-[10px] font-bold uppercase bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Easy Worked Example</span>
+                <p class="font-semibold mt-1">If A completes a job in 10 days and B in 15 days, together:</p>
+                <p class="mt-1 text-xs">1/10 + 1/15 = (LCM 30) → 3/30 + 2/30 = 5/30 = 1/6 of the job per day. Taking the reciprocal gives <strong>6 days</strong>.</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <span class="text-[10px] font-bold uppercase bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">Moderate Example</span>
+                <p class="text-xs mt-1">A(12d), B(18d). LCM = 36 units. A=3/day, B=2/day. In 4 days = 20 units done. Remaining 16 units finished by B in <strong>8 days</strong>.</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <span class="text-[10px] font-bold uppercase bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">Difficult Example</span>
+                <p class="text-xs mt-1">A is twice as efficient as B; together they take 14 days. Total work = 3 × 14 = 42 units. A alone takes 42 / 2 = <strong>21 days</strong>.</p>
+              </div>
+            </div>` : `
+            <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+              <p><strong>Core Teaching Guide for ${topic.name}:</strong> Master the fundamental rule first, verify units/conditions, then apply shortcuts on timed MCQs.</p>
+              <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 text-xs text-indigo-900"><strong>Study Strategy:</strong> Read concepts → solve 10 Easy → 10 Moderate → review mistakes inside the Mistake Notebook.</div>
+            </div>`}
+          <div class="pt-4 border-t border-slate-100 flex justify-end gap-2">
+            <button onclick="setTopicProgress('${tid}','completed');document.getElementById('lesson-modal').classList.add('hidden');renderView();" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold">Mark Completed ✓</button>
+          </div>
+        </div>`;
+    }
+
+    /* -------------------- 12. CBT EXAM RUNNER -------------------- */
+    function startSectional(subjectId) {
+      const qs = shuffle(QUESTION_BANK.filter(q => q.subject === subjectId)).map(randomizeQ);
+      launchExam(`${SUBJECTS.find(s=>s.id===subjectId).name} Sectional`, qs.length * 60, qs);
+    }
+    function startFullMock() {
+      const qs = shuffle(QUESTION_BANK).map(randomizeQ);
+      launchExam(`Full-Length CBT-1 Mock (${qs.length} Qs | Official 90m Timer)`, 90 * 60, qs);
+    }
+    function launchExam(title, durationSec, questions) {
+      activeExam = { title, durationSec, timeLeft: durationSec, questions, idx: 0, answers: {}, marked: {} };
+      const ov = document.getElementById('exam-overlay');
+      ov.classList.remove('hidden'); ov.classList.add('flex');
+      clearInterval(examTimerId);
+      examTimerId = setInterval(() => {
+        if (!activeExam) return;
+        activeExam.timeLeft--;
+        const tEl = document.getElementById('exam-timer');
+        if (tEl) tEl.textContent = fmtTime(Math.max(0, activeExam.timeLeft));
+        if (activeExam.timeLeft <= 0) submitExam();
+      }, 1000);
+      renderExam();
+    }
+    function renderExam() {
+      if (!activeExam) return;
+      const q = activeExam.questions[activeExam.idx];
+      const ov = document.getElementById('exam-overlay');
+      ov.innerHTML = `
+        <div class="bg-slate-900 text-white px-4 sm:px-6 py-3 flex items-center justify-between">
+          <div><div class="font-bold text-sm sm:text-base">${activeExam.title}</div><div class="text-[11px] text-slate-300">+1 Correct | -1/3 Wrong | 0 Skipped</div></div>
+          <div class="flex items-center gap-3">
+            <span id="exam-timer" class="font-mono font-bold bg-slate-800 text-cyan-300 px-3 py-1.5 rounded-xl text-sm">${fmtTime(activeExam.timeLeft)}</span>
+            <button onclick="submitExam()" class="bg-emerald-500 hover:bg-emerald-600 px-4 py-1.5 rounded-xl text-sm font-bold">Submit Exam</button>
+            <button onclick="cancelExam()" class="text-slate-400 hover:text-white font-bold">✕</button>
+          </div>
+        </div>
+        <div class="flex-1 overflow-hidden flex flex-col lg:flex-row">
+          <div class="flex-1 overflow-y-auto p-4 sm:p-8">
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+              <div class="flex justify-between items-center pb-4 mb-5 border-b border-slate-100 text-xs font-bold">
+                <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700">Q ${activeExam.idx+1} / ${activeExam.questions.length}</span>
+                <span class="text-slate-500 capitalize">${q.subject} • ${q.topic}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-semibold mb-6">${q.q}</h3>
+              <div class="space-y-3">
+                ${q.options.map((opt, oi) => `
+                  <button onclick="activeExam.answers[${activeExam.idx}]=${oi};renderExam();" class="w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-3 ${activeExam.answers[activeExam.idx]===oi?'border-indigo-600 bg-indigo-50 font-bold text-indigo-900':'border-slate-200 hover:border-indigo-300'}">
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold ${activeExam.answers[activeExam.idx]===oi?'bg-indigo-600 text-white':'bg-slate-100'}">${String.fromCharCode(65+oi)}</span>
+                    <span>${opt}</span>
+                  </button>`).join('')}
+              </div>
+              <div class="flex flex-wrap justify-between gap-2 mt-8 pt-4 border-t border-slate-100">
+                <div class="flex gap-2">
+                  <button onclick="activeExam.marked[${activeExam.idx}]=!activeExam.marked[${activeExam.idx}];renderExam();" class="px-3 py-2 rounded-xl text-xs font-bold border border-purple-200 text-purple-700">${activeExam.marked[activeExam.idx]?'Unmark Review':'Mark for Review'}</button>
+                  <button onclick="delete activeExam.answers[${activeExam.idx}];renderExam();" class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 text-slate-600">Clear</button>
+                </div>
+                <div class="flex gap-2">
+                  <button ${activeExam.idx===0?'disabled':''} onclick="activeExam.idx--;renderExam();" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-bold disabled:opacity-40">← Prev</button>
+                  <button onclick="if(activeExam.idx<activeExam.questions.length-1){activeExam.idx++;renderExam();}else{submitExam();}" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">${activeExam.idx===activeExam.questions.length-1?'Finish':'Next →'}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="w-full lg:w-72 bg-white border-t lg:border-l border-slate-200 p-4 overflow-y-auto">
+            <h4 class="font-bold text-sm mb-3">Question Palette</h4>
+            <div class="grid grid-cols-6 lg:grid-cols-5 gap-2">
+              ${activeExam.questions.map((_, i) => {
+                let cls = 'bg-slate-100 text-slate-600 border-slate-200';
+                if (activeExam.marked[i]) cls = 'bg-purple-500 text-white';
+                else if (activeExam.answers[i] !== undefined) cls = 'bg-emerald-500 text-white';
+                if (i === activeExam.idx) cls += ' ring-2 ring-indigo-500';
+                return `<button onclick="activeExam.idx=${i};renderExam();" class="h-9 rounded-lg text-xs font-bold border ${cls}">${i+1}</button>`;
+              }).join('')}
+            </div>
+          </aside>
+        </div>`;
+    }
+    function submitExam() {
+      if (!activeExam) return;
+      clearInterval(examTimerId);
+      let correct = 0, incorrect = 0;
+      const subj = { math:{correct:0,incorrect:0}, reasoning:{correct:0,incorrect:0}, ga:{correct:0,incorrect:0} };
+      activeExam.questions.forEach((q, i) => {
+        const a = activeExam.answers[i];
+        if (a !== undefined) {
+          if (!studentState.attemptedIds.includes(q.id)) studentState.attemptedIds.push(q.id);
+          if (a === q.correct) { correct++; subj[q.subject].correct++; }
+          else {
+            incorrect++; subj[q.subject].incorrect++;
+            if (!studentState.mistakes.some(m => m.questionId === q.id)) {
+              studentState.mistakes.unshift({ id: `ex_${Date.now()}_${q.id}`, questionId: q.id, q: q.q, options: q.options, userAnswer: a, correctAnswer: q.correct, exp: q.exp, subject: q.subject, topic: q.topic, difficulty: q.difficulty, date: todayStr(), bookmarked: false, mastered: false });
+            }
+          }
+        }
+      });
+      const score = Number((correct - incorrect/3).toFixed(2));
+      const acc = correct+incorrect>0 ? Math.round((correct/(correct+incorrect))*100) : 0;
+      const taken = activeExam.durationSec - activeExam.timeLeft;
+      studentState.testHistory.unshift({ id: `t_${Date.now()}`, date: todayStr(), title: activeExam.title, total: activeExam.questions.length, correct, incorrect, score, accuracy: acc, timeTaken: taken, subjectStats: subj });
+      saveState();
+      cancelExam();
+      switchTab('analytics');
+      toast(`Submitted! Net Score: ${score} | Accuracy: ${acc}%`);
+    }
+    function cancelExam() {
+      clearInterval(examTimerId);
+      activeExam = null;
+      const ov = document.getElementById('exam-overlay');
+      ov.classList.add('hidden'); ov.classList.remove('flex');
+    }
+
+    /* -------------------- 13. BACKUP / RESET -------------------- */
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(studentState, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${activeStudentId}_rrb_ntpc_backup_${todayStr()}.json`;
+      a.click();
+      toast('Backup exported!');
+    }
+    function importBackup(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try { studentState = { ...createInitialState(activeStudentId), ...JSON.parse(r.result) }; saveState(); renderView(); toast('Backup restored!'); }
+        catch { toast('Invalid JSON file.'); }
+      };
+      r.readAsText(file);
+    }
+    function resetStudentData() {
+      studentState = createInitialState(activeStudentId);
+      saveState(); renderView(); toast(`Reset complete for ${STUDENTS[activeStudentId].name}.`);
+    }
+
+    /* -------------------- 14. INIT -------------------- */
+    renderLoginCards();
+    countdownTimerId = setInterval(() => {
+      if (!activeStudentId) renderLoginCards();
+      else updateCountdowns();
+    }, 1000);
+  </script>
+</body>
+</html>
